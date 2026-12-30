@@ -411,6 +411,8 @@ const MODEL_OF = { en: 0, ru: 0, uk: 0, es: 1, it: 1, pt: 1, uz: 2, fa: 3, km: 4
   mn: MODELS.findIndex(m => m.file === "mn.tzf"),
   tg: MODELS.findIndex(m => m.file === "tg.tzf"),
   tk: MODELS.findIndex(m => m.file === "tk.tzf") };
+// the models this copy has in models/: the menu shows no others
+const HERE = ["en-ru-uk.tzf", "gu-bn-pa-si-or-as.tzf", "zh.tzf"];
 // tinylid runs once the speech heard so far (pauses not counted) is this long; its top language counts when this sure.
 // Later checks hear more and can still correct an earlier verdict (a short window is often unsure or wrong).
 const LID_AT = [[1, 0.85], [2, 0.75], [5, 0.6], [10, 0.6], [20, 0.6]];
@@ -495,7 +497,7 @@ function engineWorker(id) {
 }
 async function boot() {
   $("model").insertAdjacentHTML("beforeend", `<option value="auto">Auto-detect language</option>`);
-  for (const [i, M] of MODELS.entries()) $("model").insertAdjacentHTML("beforeend", `<option value="${i}">${esc(M.name)}</option>`);
+  for (const [i, M] of MODELS.entries()) if (HERE.includes(M.file)) $("model").insertAdjacentHTML("beforeend", `<option value="${i}">${esc(M.name)}</option>`);
   $("model").value = "auto";
   fillLangs();
   lidBoot().catch(err => console.warn("tinylid:", err));
